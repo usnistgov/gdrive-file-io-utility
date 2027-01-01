@@ -67,7 +67,7 @@ def write_private_file(filepath: str, contents: str) -> None:
 
 
 def md5_of_file(filepath: str) -> str:
-    md5 = hashlib.md5()
+    md5 = hashlib.md5(usedforsecurity=False)
     with open(filepath, 'rb') as fh:
         for chunk in iter(lambda: fh.read(1024 * 1024), b''):
             md5.update(chunk)
